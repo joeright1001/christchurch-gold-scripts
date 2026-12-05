@@ -124,10 +124,15 @@ class FilterEvaluator {
         return false;
       }
 
+      // Product forms can list alternatives; other attributes retain exact matching.
+      const productValues = attribute === 'data-type'
+        ? productValue.split(',').map(value => value.trim()).filter(Boolean)
+        : [productValue];
+
       // Check if product matches ANY of the rules in this group (OR logic within group)
       let matchFound = false;
       for (const rule of rules) {
-        if (rule.values && rule.values.includes(productValue)) {
+        if (rule.values && productValues.some(value => rule.values.includes(value))) {
           matchFound = true;
           break;
         }

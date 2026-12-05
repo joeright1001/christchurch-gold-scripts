@@ -47,6 +47,7 @@ window.FILTER_CONFIG = {
     checkbox_dealer: 'checkbox_dealer',
     checkbox_starter: 'checkbox_starter',
     checkbox_coin: 'checkbox_coin',
+    checkbox_bar: 'checkbox_bar',
     checkbox_minted_bar: 'checkbox_minted_bar',
     checkbox_cast_bar: 'checkbox_cast_bar'
   },
@@ -229,7 +230,11 @@ window.FILTER_CONFIG = {
     },
     checkbox_coin: {
       attribute: 'data-type',
-      values: ['coin', 'all']
+      values: ['coin', 'round', 'all']
+    },
+    checkbox_bar: {
+      attribute: 'data-type',
+      values: ['bar', 'minted-bar', 'cast-bar', 'all']
     },
     checkbox_minted_bar: {
       attribute: 'data-type',
