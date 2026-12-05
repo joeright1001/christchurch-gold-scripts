@@ -232,10 +232,6 @@ window.FILTER_CONFIG = {
       attribute: 'data-type',
       values: ['coin', 'round', 'all']
     },
-    checkbox_bar: {
-      attribute: 'data-type',
-      values: ['bar', 'minted-bar', 'cast-bar', 'all']
-    },
     checkbox_minted_bar: {
       attribute: 'data-type',
       values: ['minted-bar', 'all']
@@ -243,6 +239,10 @@ window.FILTER_CONFIG = {
     checkbox_cast_bar: {
       attribute: 'data-type',
       values: ['cast-bar', 'all']
+    },
+    checkbox_bar: {
+      attribute: 'data-type',
+      values: ['bar', 'minted-bar', 'cast-bar', 'all']
     }
   },
 
