@@ -621,6 +621,8 @@ document.addEventListener('DOMContentLoaded', function() {
       window.searchManager.filterProductsWithCSS = (searchTerm) => this.filterProductsWithCSS(searchTerm);
       // NEW: Expose the clear no results message function
       window.searchManager.clearNoResultsMessage = () => this.clearNoResultsMessage();
+      // Refresh cached product DOM references when companion metal cards are appended dynamically
+      window.searchManager.refreshProducts = () => this.cacheOriginalProducts();
     }
   }
 

@@ -88,7 +88,10 @@ document.addEventListener('DOMContentLoaded', function() {
         items.forEach(item => {
           const productData = item.querySelector('.product-data');
           if (productData) {
-            this.originalOrder.push(productData.getAttribute('data-slug'));
+            const slug = productData.getAttribute('data-slug');
+            if (slug && !this.originalOrder.includes(slug)) {
+              this.originalOrder.push(slug);
+            }
           }
         });
         

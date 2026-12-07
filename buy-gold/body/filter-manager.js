@@ -1079,6 +1079,19 @@ document.addEventListener('DOMContentLoaded', function() {
       };
       // NEW: Method to set specific products (whitelist)
       window.filterControls.setSpecificProducts = (slugs) => this.setSpecificProducts(slugs);
+      // Refresh cached product DOM references when companion metal cards are appended dynamically
+      window.filterControls.refreshProducts = () => this.cacheProducts();
+      window.cgRefreshCatalogueCache = () => {
+        if (window.filterControls && window.filterControls.refreshProducts) {
+          window.filterControls.refreshProducts();
+        }
+        if (window.searchManager && window.searchManager.refreshProducts) {
+          window.searchManager.refreshProducts();
+        }
+        if (window.sortManager && window.sortManager.captureOriginalOrder) {
+          window.sortManager.captureOriginalOrder();
+        }
+      };
     }
 
     setSpecificProducts(slugs) {
